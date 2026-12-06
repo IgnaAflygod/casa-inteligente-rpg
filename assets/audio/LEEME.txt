@@ -1,0 +1,9 @@
+MUSICA DE FONDO
+Guarda aqui tu cancion con UNO de estos nombres exactos (el juego prueba en este orden):
+  musica.ogg   (recomendado)
+  musica.mp3
+  musica.wav
+Ruta final: assets/audio/musica.ogg  (junto a index.html, dentro de la carpeta assets/audio)
+Si no hay ningun archivo, suena una melodia suave integrada. Tu cancion se repite en bucle sin limite de duracion (una de 4 minutos sirve igual). Volumen bajo (20%), baja mas cuando un aparato IoT funciona. Si tu archivo existe, suena SOLO tu archivo.
+Los sonidos de los aparatos ya estan integrados en js/casa/casa.js; no hace falta archivos.
+Solo el equipo que hace de servidor necesita el archivo: los demas lo reciben por la red.

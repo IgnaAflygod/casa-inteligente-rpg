@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Casa Inteligente RPG</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/casa.css"><link rel="stylesheet" href="css/yume.css"></head><body>
+<div id="title"><h1>CASA<br>INTELIGENTE</h1><p>~ un sueño en red ~</p>
+<ul id="menu" class="dialog"><li>Nuevo juego</li><li>Continuar</li><li>Sonido: sí</li><li>Botones táctiles: auto</li></ul></div>
+<div id="nexus" hidden><div class="nxwrap"><canvas id="nxc" width="320" height="240"></canvas><div class="dialog" id="nxdlg" hidden></div></div>
+<div class="pad" id="nxpad"><div class="dp"><button class="up" data-k="ArrowUp">▲</button><button class="lf" data-k="ArrowLeft">◀</button><button class="dn" data-k="ArrowDown">▼</button><button class="rt" data-k="ArrowRight">▶</button></div><button class="act" id="nxe" data-k="e">E</button></div></div>
+<div id="casa" hidden>
+<div class="app">
+  <header class="top">
+    <div>
+      <h1>Casa Inteligente · RPG</h1>
+      <p class="sub">Recorre el plano del Proyecto 9 y descubre cómo se construyó la red.</p>
+    </div>
+    <div class="tools">
+      <button class="btn" id="btnNet" aria-pressed="false" title="Muestra cables, enlaces WiFi y nombres (N)">Ver red (N)</button>
+      <button class="btn" id="btnHelp">Ayuda</button>
+      <button class="btn" id="btnSnd" aria-pressed="true" title="Activar / silenciar sonido (O)">Sonido (O)</button>
+      <button class="btn ghost" id="btnReset" title="Borra tu progreso en este navegador">Reiniciar</button>
+    </div>
+  </header>
+  <div class="chips" id="chips" aria-live="polite"></div>
+  <div class="layout">
+    <section class="left">
+      <div class="stage" id="stage">
+        <canvas id="c" width="320" height="240" role="img" aria-label="Plano de la casa inteligente en pixel art: estudio, cocina, garaje, sala, dos dormitorios y entrada"></canvas>
+        <div id="labels"></div>
+        <div class="toasts" id="toasts"></div>
+        <div class="banner" id="banner" hidden></div>
+        <div class="prompt" id="prompt" hidden></div>
+        <div class="dialog" id="dialog" hidden role="dialog" aria-live="polite"></div>
+      </div>
+      <p class="hints"><span class="key">←↑↓→</span> o <span class="key">WASD</span> caminar · <span class="key">Shift</span> correr · <span class="key">E</span> examinar / avanzar · <span class="key">C</span> Control IoT · <span class="key">B</span> bitácora · <span class="key">N</span> ver red · <span class="key">Esc</span> cerrar</p>
+      <div class="pad" id="pad">
+        <div class="dp">
+          <button class="up" data-k="ArrowUp" aria-label="Arriba">▲</button>
+          <button class="lf" data-k="ArrowLeft" aria-label="Izquierda">◀</button>
+          <button class="dn" data-k="ArrowDown" aria-label="Abajo">▼</button>
+          <button class="rt" data-k="ArrowRight" aria-label="Derecha">▶</button>
+        </div>
+        <button class="act" data-k="e" aria-label="Examinar">E</button>
+      </div>
+    </section>
+    <aside class="side" id="side">
+      <div class="side-in">
+        <div class="tabs" role="tablist" id="tabs">
+          <button class="tab" role="tab" data-tab="mis" aria-selected="true">MISIONES</button>
+          <button class="tab" role="tab" data-tab="iot" aria-selected="false">CONTROL IoT</button>
+          <button class="tab" role="tab" data-tab="sbc" aria-selected="false">SBC</button>
+          <button class="tab" role="tab" data-tab="log" aria-selected="false">BITÁCORA</button>
+        </div>
+        <div class="pane" id="pane-mis"></div>
+        <div class="pane" id="pane-iot" hidden></div>
+        <div class="pane" id="pane-sbc" hidden></div>
+        <div class="pane" id="pane-log" hidden></div>
+      </div>
+    </aside>
+  </div>
+</div>
+<div class="overlay" id="overlay" hidden><div class="ocard" id="ocard" role="dialog" aria-modal="true"></div></div>
+
+</div>
+<script src="js/render/madotsuki.js"></script>
+<script src="js/casa/casa.js"></script>
+<script type="module" src="js/main.js"></script></body></html>
